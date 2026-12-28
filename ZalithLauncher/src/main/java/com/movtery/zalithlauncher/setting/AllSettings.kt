@@ -29,6 +29,9 @@ class AllSettings {
         val resolutionRatio = IntSettingUnit("resolutionRatio", 100)
 
         @JvmStatic
+        val performanceProfile = StringSettingUnit("performanceProfile", "balanced")
+
+        @JvmStatic
         val sustainedPerformance = BooleanSettingUnit("sustainedPerformance", false)
 
         @JvmStatic

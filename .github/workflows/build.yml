@@ -45,6 +45,7 @@ jobs:
       - name: Build debug APK
         env:
           ZL_BUILD_TYPE: DEBUG
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: ./gradlew --no-daemon :ZalithLauncher:assembleDebug
 
       - name: Rename APK

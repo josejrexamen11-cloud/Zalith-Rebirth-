@@ -168,41 +168,29 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
             ignoreNotchLauncher.setGone()
         }
 
-        binding.performanceProfileValue.text = when (AllSettings.performanceProfile.getValue()) {
-            "battery" -> getString(R.string.setting_performance_battery)
-            "performance" -> getString(R.string.setting_performance_performance)
-            else -> getString(R.string.setting_performance_balanced)
+        val performanceProfiles = arrayOf(
+            getString(R.string.setting_performance_profile_performance),
+            getString(R.string.setting_performance_profile_balanced),
+            getString(R.string.setting_performance_profile_battery)
+        )
+        val performanceProfileValues = arrayOf("performance", "balanced", "battery")
+        fun updatePerformanceProfileLabel() {
+            val index = performanceProfileValues.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
+            binding.performanceProfileValue.text = performanceProfiles[index]
         }
         binding.performanceProfileLayout.setOnClickListener {
-            val values = arrayOf("battery", "balanced", "performance")
-            val labels = arrayOf(
-                getString(R.string.setting_performance_battery),
-                getString(R.string.setting_performance_balanced),
-                getString(R.string.setting_performance_performance)
-            )
-            val selected = values.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
+            val current = performanceProfileValues.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
             AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
                 .setTitle(R.string.setting_performance_profile_title)
-                .setSingleChoiceItems(labels, selected) { dialog, which ->
-                    val profile = values[which]
-                    val resolution = when (profile) {
-                        "battery" -> 70
-                        "performance" -> 100
-                        else -> 85
-                    }
-                    val sustained = profile == "performance"
-                    AllSettings.performanceProfile.put(profile).save()
-                    AllSettings.resolutionRatio.put(resolution).save()
-                    AllSettings.sustainedPerformance.put(sustained).save()
-                    binding.performanceProfileValue.text = labels[which]
-                    binding.resolutionRatio.progress = resolution
-                    binding.sustainedPerformance.isChecked = sustained
-                    changeResolutionRatioPreview(resolution)
+                .setSingleChoiceItems(performanceProfiles, current) { dialog, which ->
+                    AllSettings.performanceProfile.put(performanceProfileValues[which]).save()
+                    updatePerformanceProfileLabel()
                     dialog.dismiss()
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
         }
+        updatePerformanceProfileLabel()
 
         SeekBarSettingsWrapper(
             context,

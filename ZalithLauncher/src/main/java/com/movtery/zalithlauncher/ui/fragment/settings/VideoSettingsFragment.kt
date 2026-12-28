@@ -168,30 +168,6 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
             ignoreNotchLauncher.setGone()
         }
 
-        val performanceProfiles = arrayOf(
-            getString(R.string.setting_performance_profile_performance),
-            getString(R.string.setting_performance_profile_balanced),
-            getString(R.string.setting_performance_profile_battery)
-        )
-        val performanceProfileValues = arrayOf("performance", "balanced", "battery")
-        fun updatePerformanceProfileLabel() {
-            val index = performanceProfileValues.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
-            binding.performanceProfileValue.text = performanceProfiles[index]
-        }
-        binding.performanceProfileLayout.setOnClickListener {
-            val current = performanceProfileValues.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
-            AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
-                .setTitle(R.string.setting_performance_profile_title)
-                .setSingleChoiceItems(performanceProfiles, current) { dialog, which ->
-                    AllSettings.performanceProfile.put(performanceProfileValues[which]).save()
-                    updatePerformanceProfileLabel()
-                    dialog.dismiss()
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-        }
-        updatePerformanceProfileLabel()
-
         SeekBarSettingsWrapper(
             context,
             AllSettings.resolutionRatio,
@@ -216,21 +192,11 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
             binding.performanceProfileValue.text = performanceProfiles[index]
         }
         binding.performanceProfileLayout.setOnClickListener {
-            val current = performanceProfileValues.indexOf(AllSettings.performanceProfile.getValue())
+            val current = performanceProfileValues.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
             AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
                 .setTitle(R.string.setting_performance_profile_title)
                 .setSingleChoiceItems(performanceProfiles, current) { dialog, which ->
-                    val profile = performanceProfileValues[which]
-                    val resolution = when (profile) {
-                        "performance" -> 100
-                        "battery" -> 65
-                        else -> 85
-                    }
-                    AllSettings.performanceProfile.put(profile).save()
-                    AllSettings.resolutionRatio.put(resolution).save()
-                    binding.resolutionRatio.progress = resolution
-                    changeResolutionRatioPreview(resolution)
-                    binding.resolutionRatioValue.text = "$resolution%"
+                    AllSettings.performanceProfile.put(performanceProfileValues[which]).save()
                     updatePerformanceProfileLabel()
                     dialog.dismiss()
                 }

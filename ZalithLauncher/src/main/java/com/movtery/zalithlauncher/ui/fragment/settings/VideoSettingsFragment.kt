@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.ActivityResultLauncher
+import androidx.appcompat.app.AlertDialog
 import com.movtery.anim.AnimPlayer
 import com.movtery.anim.animations.Animations
 import com.movtery.zalithlauncher.R
@@ -165,6 +166,42 @@ class VideoSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragmen
         if (!(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && AllStaticSettings.notchSize > 0)) {
             ignoreNotch.setGone()
             ignoreNotchLauncher.setGone()
+        }
+
+        binding.performanceProfileValue.text = when (AllSettings.performanceProfile.getValue()) {
+            "battery" -> getString(R.string.setting_performance_battery)
+            "performance" -> getString(R.string.setting_performance_performance)
+            else -> getString(R.string.setting_performance_balanced)
+        }
+        binding.performanceProfileLayout.setOnClickListener {
+            val values = arrayOf("battery", "balanced", "performance")
+            val labels = arrayOf(
+                getString(R.string.setting_performance_battery),
+                getString(R.string.setting_performance_balanced),
+                getString(R.string.setting_performance_performance)
+            )
+            val selected = values.indexOf(AllSettings.performanceProfile.getValue()).coerceAtLeast(0)
+            AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
+                .setTitle(R.string.setting_performance_profile_title)
+                .setSingleChoiceItems(labels, selected) { dialog, which ->
+                    val profile = values[which]
+                    val resolution = when (profile) {
+                        "battery" -> 70
+                        "performance" -> 100
+                        else -> 85
+                    }
+                    val sustained = profile == "performance"
+                    AllSettings.performanceProfile.put(profile).save()
+                    AllSettings.resolutionRatio.put(resolution).save()
+                    AllSettings.sustainedPerformance.put(sustained).save()
+                    binding.performanceProfileValue.text = labels[which]
+                    binding.resolutionRatio.progress = resolution
+                    binding.sustainedPerformance.isChecked = sustained
+                    changeResolutionRatioPreview(resolution)
+                    dialog.dismiss()
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
         }
 
         SeekBarSettingsWrapper(

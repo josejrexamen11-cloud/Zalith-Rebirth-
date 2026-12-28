@@ -32,6 +32,9 @@ class AllSettings {
         val performanceProfile = StringSettingUnit("performanceProfile", "balanced")
 
         @JvmStatic
+        val performanceProfile = StringSettingUnit("performanceProfile", "balanced")
+
+        @JvmStatic
         val sustainedPerformance = BooleanSettingUnit("sustainedPerformance", false)
 
         @JvmStatic

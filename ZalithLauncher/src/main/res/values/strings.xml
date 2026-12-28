@@ -420,6 +420,11 @@
     <string name="setting_ignore_notch_desc">Ignore the notch and extend the screen content to full screen for a more immersive experience</string>
     <string name="setting_launcher_ignore_notch_title">Fullscreen Mode (Non-Game)</string>
     <string name="setting_launcher_ignore_notch_desc">On non-game interfaces, ignore the notch and extend the screen content to fullscreen</string>
+    <string name="setting_performance_profile_title">Performance Profile</string>
+    <string name="setting_performance_profile_desc">Choose a balance between game rendering quality, sustained performance, and battery use. Applies resolution scaling and sustained performance mode.</string>
+    <string name="setting_performance_battery">Battery Saver</string>
+    <string name="setting_performance_balanced">Balanced</string>
+    <string name="setting_performance_performance">Performance</string>
     <string name="setting_resolution_scaler_title">Resolution Scaling</string>
     <string name="setting_resolution_scaler_desc">Allows adjusting the game\'s resolution, with native resolution set to 100%</string>
     <string name="setting_use_surface_view_title">Use Alternative Surface Rendering</string>

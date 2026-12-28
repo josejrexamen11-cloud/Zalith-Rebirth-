@@ -429,6 +429,10 @@
     <string name="setting_resolution_scaler_desc">Allows adjusting the game\'s resolution, with native resolution set to 100%</string>
     <string name="setting_use_surface_view_title">Use Alternative Surface Rendering</string>
     <string name="setting_use_surface_view_desc">May help improve performance on devices limited by GPU capabilities</string>
+    <string name="setting_performance_profile_title">Performance Profile</string>
+    <string name="setting_performance_profile_performance">Performance (100% resolution)</string>
+    <string name="setting_performance_profile_balanced">Balanced (85% resolution)</string>
+    <string name="setting_performance_profile_battery">Battery Saver (65% resolution)</string>
     <string name="setting_sustained_performance_title">Enable Sustained Performance Mode</string>
     <string name="setting_force_vsync_title">Force V-Sync</string>
     <string name="setting_limit_overheating_throttling">Prevent overheating throttling by limiting peak performance</string>
